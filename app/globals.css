@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2ede1;
+  --color-cream: #faf7ef;
+  --color-ink: #191919;
+  --color-ash: #5b564b;
+  --color-line: #d6cfbf;
+
+  --color-lime: #e4dfd1;
+  --color-lime-soft: #f6f2e8;
+  --color-violet: #25241f;
+  --color-violet-soft: #dedacd;
+  --color-pink: #bdb6a5;
+  --color-pink-soft: #ece7db;
+  --color-sky: #cfc9ba;
+  --color-sky-soft: #e7e2d5;
+  --color-butter: #ded6c2;
+  --color-butter-soft: #f1ece0;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-butter);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(25, 25, 25, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 25, 25, 0.07) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(
+    rgba(25, 25, 25, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes vinyl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
